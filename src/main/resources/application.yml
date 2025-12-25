@@ -1,0 +1,36 @@
+micronaut:
+  application:
+    name: weblab4
+
+  server:
+    port: 54668
+    cors:
+      enabled: true
+      configurations:
+        web:
+          allowedOrigins:
+            - "*"
+          allowedMethods: [GET, POST, PUT, DELETE, OPTIONS, PATCH]
+          allowedHeaders: [Authorization, Content-Type, Accept, Origin, X-Requested-With]
+
+# ВРЕМЕННО отключить security для тестирования
+# security:
+#   enabled: false
+
+datasources:
+  default:
+    url: jdbc:postgresql://pg:5432/studs
+    username: s466855
+    password: dM8kMXd40Hrmhpvq
+    driverClassName: org.postgresql.Driver
+
+jpa:
+  default:
+    entity-scan:
+      packages: 'backend.domain'
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        show_sql: true
